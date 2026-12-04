@@ -100,17 +100,13 @@
     e.preventDefault();
     const g = id => (document.getElementById(id)||{}).value || '';
     const nombre=g('nombre').trim(), tel=g('telefono').trim(), tipo=g('tipo'),
-          ubicacion=g('ubicacion').trim(), detalles=g('detalles').trim();
+          medidas=g('medidas').trim(), ubicacion=g('ubicacion').trim(), detalles=g('detalles').trim();
     if(!nombre || !tel || !tipo){ alert('Completa nombre, WhatsApp y tipo de mueble.'); return; }
     const msg = `Hola, vengo del formulario de contacto.\n\n*Nombre:* ${nombre}\n*WhatsApp:* ${tel}\n*Mueble:* ${tipo}\n`
+      + (medidas ? `*Medidas aproximadas:* ${medidas}\n` : '')
       + (ubicacion ? `*Ubicación:* ${ubicacion}\n` : '')
       + (detalles ? `\n*Detalles:* ${detalles}` : '');
     if(window.gtag) gtag('event','generate_lead',{event_category:'WhatsApp',event_label:'Contacto form'});
     window.location.href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-    setTimeout(()=>{
-      form.style.display='none';
-      const ok = document.getElementById('form-success');
-      if(ok) ok.classList.add('show');
-    }, 500);
   });
 })();
